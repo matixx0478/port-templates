@@ -1,0 +1,30 @@
+{
+  "version": "2",
+  "templates": [
+    {
+      "type": 3,
+      "title": "Web + CloudCMD",
+      "name": "web-cloudcmd",
+      "description": "Nginx + CloudCMD",
+      "categories": ["Web"],
+      "platform": "linux",
+      "stackfile": "https://raw.githubusercontent.com/matixx0478/portainer-templates/main/stacks/web-cloudcmd/docker-compose.yml",
+      "env": [
+        {
+          "name": "WEB_PATH",
+          "label": "Ścieżka danych",
+          "default": "/opt/containers/web/html"
+        },
+        {
+          "name": "ADMIN_USER",
+          "label": "Login",
+          "default": "admin"
+        },
+        {
+          "name": "ADMIN_PASSWORD",
+          "label": "Hasło"
+        }
+      ]
+    }
+  ]
+}

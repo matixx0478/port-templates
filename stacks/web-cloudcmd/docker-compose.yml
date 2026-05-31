@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  web:
+    image: nginx:latest
+    volumes:
+      - ${WEB_PATH}:/usr/share/nginx/html
+
+  filebrowser:
+    image: coderaiser/cloudcmd:latest
+    environment:
+      CLOUDCMD_AUTH: "true"
+      CLOUDCMD_USERNAME: ${ADMIN_USER}
+      CLOUDCMD_PASSWORD: ${ADMIN_PASSWORD}
+      CLOUDCMD_ROOT: /html
+    volumes:
+      - ${WEB_PATH}:/html
